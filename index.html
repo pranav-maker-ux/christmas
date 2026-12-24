@@ -47,7 +47,7 @@ button{font-family:inherit;cursor:pointer}
   align-items:center;z-index:5;
 }
 .brand{color:var(--gold);font-size:20px;letter-spacing:3px}
-.topbar button,.sound-btn{
+.topbar button{
   background:rgba(10,30,28,.65);
   color:white;border:1px solid var(--gold);
   padding:11px 17px;border-radius:30px;
@@ -96,9 +96,7 @@ section{padding:90px 7%;position:relative}
   text-align:center;
 }
 .intro p{max-width:760px;margin:auto;line-height:2;color:#e5dfd0;font-size:18px}
-.village{
-  background:#091d24;
-}
+.village{background:#091d24}
 .village-photo{
   height:430px;border-radius:18px;overflow:hidden;
   background:
@@ -161,11 +159,6 @@ footer{
   text-align:center;padding:35px 15px;
   background:#041115;color:#c5bda9;line-height:2;
 }
-.sound-panel{
-  position:fixed;right:18px;bottom:18px;z-index:20;
-  display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;
-}
-.sound-btn{font-size:13px;backdrop-filter:blur(8px)}
 #musicStatus{font-size:12px;color:#e8c477;margin-top:12px}
 @media(max-width:750px){
   .cards{grid-template-columns:1fr}
@@ -181,7 +174,7 @@ footer{
 
 <div class="topbar">
   <div class="brand">✦ CHRISTMAS MAGIC ✦</div>
-  <button onclick="startExperience()">🔔 Enter Christmas</button>
+  <button onclick="startExperience()">🎄 Enter Christmas</button>
 </div>
 
 <header class="hero">
@@ -197,7 +190,7 @@ footer{
     <button class="main-btn" onclick="startExperience();document.getElementById('welcome').scrollIntoView()">
       ✨ Explore the Magic
     </button>
-    <div id="musicStatus">Click Enter Christmas to activate the sounds</div>
+    <div id="musicStatus">Click Enter Christmas to play Christmas music</div>
   </div>
 </header>
 
@@ -249,7 +242,7 @@ footer{
       glows warmly, Christmas decorations sparkle and soft music fills
       the room. Take a moment, relax and enjoy the magic of Christmas.
     </p>
-    <button class="main-btn" onclick="magicSound()">✨ Christmas Magic</button>
+    <button class="main-btn" type="button">✨ Christmas Magic</button>
   </div>
 </section>
 
@@ -283,15 +276,10 @@ footer{
   <br>Made with Christmas love ❤️
 </footer>
 
+<!-- Background Christmas music only -->
 <audio id="music" loop>
   <source src="christmas.mp3" type="audio/mpeg">
 </audio>
-
-<!-- Real recorded click sound effects. Internet connection is required. -->
-<audio id="bellsSfx" preload="auto"
-  src="https://orangefreesounds.com/wp-content/uploads/2016/12/Sleigh-bells-sound.mp3"></audio>
-<audio id="magicSfx" preload="auto"
-  src="https://orangefreesounds.com/wp-content/uploads/2017/09/Magical-chime-sound-effect.mp3"></audio>
 
 <script>
 // Snowfall
@@ -322,76 +310,29 @@ function updateCountdown(){
 updateCountdown();
 setInterval(updateCountdown,1000);
 
-// Real recorded sounds: play only when a visitor clicks a sound button.
+// Christmas background music only. No sound effects.
 const music = document.getElementById("music");
-const bellsSfx = document.getElementById("bellsSfx");
-const magicSfx = document.getElementById("magicSfx");
-
-function playClickSound(audio, volume = 0.65) {
-  audio.pause();
-  audio.currentTime = 0;
-  audio.volume = volume;
-  audio.play().then(() => {
-    window.setTimeout(() => {
-      audio.pause();
-      audio.currentTime = 0;
-    }, 1000);
-  }).catch(() => {
-    document.getElementById("musicStatus").textContent =
-      "Sound needs an internet connection. Please click again.";
-  });
-}
-
-function bellSound() {
-  playClickSound(bellsSfx, 0.7);
-}
-
-function magicSound() {
-  playClickSound(magicSfx, 0.65);
-}
-
-// Kept so any existing button using this function still works.
-// It now plays a short magic click sound, not fireplace audio.
-function fireSound() {
-  magicSound();
-}
 
 function startExperience() {
-  bellSound();
   document.getElementById("musicStatus").textContent =
     "Christmas magic activated! ✨";
   music.volume = 0.25;
   music.play().then(() => {
-    document.getElementById("musicButton").textContent = "🎵 Music: ON";
+    document.getElementById("musicStatus").textContent =
+      "Enjoy the Christmas music! 🎄";
   }).catch(() => {
     document.getElementById("musicStatus").textContent =
-      "Add christmas.mp3 to the website folder for background music.";
+      "Add christmas.mp3 to the website folder to play background music.";
   });
 }
 
-function toggleMusic() {
-  if (music.paused) {
-    music.volume = 0.25;
-    music.play().then(() => {
-      document.getElementById("musicButton").textContent = "🎵 Music: ON";
-    }).catch(() => {
-      document.getElementById("musicStatus").textContent =
-        "Please add christmas.mp3 to the website folder.";
-    });
-  } else {
-    music.pause();
-    document.getElementById("musicButton").textContent = "🎵 Music: OFF";
-  }
-}
-
+// Gift opens silently.
 function openGift(){
-  magicSound();
   document.querySelector(".gift").textContent="🎄";
   document.getElementById("giftMessage").textContent=
     "May your Christmas be filled with love, laughter and endless happiness! ❤️";
 }
 </script>
-<!-- Sound credits: Sleigh Bells and Magical Chime by Alexander,
-     Orange Free Sounds, licensed CC BY 4.0. -->
+
 </body>
 </html>
